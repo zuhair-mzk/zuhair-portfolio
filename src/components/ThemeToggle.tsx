@@ -28,11 +28,11 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label="Toggle colour theme"
       title="Toggle colour theme"
-      className="p-2 rounded-md border border-slate-700/60 text-slate-200 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors"
+      className="p-2 rounded-full border border-line-strong text-fg-body hover:border-accent hover:text-accent transition-colors"
     >
       {/* Sun: shown in dark mode, i.e. click to go light. */}
       <svg
-        className="theme-icon-sun w-5 h-5"
+        className="theme-icon-sun w-4 h-4"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -47,7 +47,7 @@ export default function ThemeToggle() {
       </svg>
       {/* Moon: shown in light mode. */}
       <svg
-        className="theme-icon-moon w-5 h-5"
+        className="theme-icon-moon w-4 h-4"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import AnimatedBackground from "@/components/AnimatedBackground";
+import PointerEffects from "@/components/PointerEffects";
 
 export const metadata: Metadata = {
   title: "Zuhair Khan – Security · Software · Startups",
+  metadataBase: new URL("https://zuhairkhan.ca"),
+  openGraph: {
+    title: "Zuhair Khan",
+    description:
+      "Final-year CS student at UofT focused on cybersecurity. I also build software and start companies.",
+    images: ["/images/portrait.jpg"],
+  },
   description:
     "Final-year CS student at UofT focused on cybersecurity. I also build software and start companies.",
 };
@@ -25,11 +32,11 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-slate-950 text-slate-50 antialiased">
-        <AnimatedBackground />
+      <body className="antialiased">
         <div className="relative z-10">
           {children}
         </div>
+        <PointerEffects />
       </body>
     </html>
   );

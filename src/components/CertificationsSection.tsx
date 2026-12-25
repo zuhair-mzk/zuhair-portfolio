@@ -1,57 +1,37 @@
+import SectionHeading from "./SectionHeading";
 import { certifications } from "@/data/certifications";
 
 export default function CertificationsSection() {
   return (
     <section id="certifications" className="section">
       <div className="container-main">
-        <p className="section-label mb-2 sm:mb-3 text-xs sm:text-sm">
-          Certifications
-        </p>
-        <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold mb-8 sm:mb-10 lg:mb-12">
-          Credentials.
-        </h2>
+        <SectionHeading index="05" label="Credentials" title="Certifications." />
 
-        <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="border-t border-line">
           {certifications.map((cert) => (
-            <article
+            <li
               key={cert.name}
-              className="card p-5 flex flex-col hover:border-cyan-400/30 transition-all"
+              className="grid grid-cols-[1fr_auto] sm:grid-cols-[9rem_1fr_auto] items-center gap-x-6 gap-y-1 py-5 border-b border-line"
             >
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <p className="text-xs text-slate-400 uppercase tracking-wide font-semibold">
-                  {cert.issuer}
-                </p>
+              <p className="font-mono text-xs uppercase tracking-wider text-fg-subtle sm:order-none order-2 col-span-2 sm:col-span-1">
+                {cert.issuer}
+              </p>
+              <h3 className="font-display text-xl sm:text-2xl font-medium leading-snug">{cert.name}</h3>
+              <div className="flex items-center gap-4 justify-end">
                 <span
-                  className={`text-xs shrink-0 ${
-                    cert.inProgress ? "text-cyan-300" : "text-slate-500"
-                  }`}
+                  className={`font-mono text-xs ${cert.inProgress ? "text-accent" : "text-fg-muted"}`}
                 >
                   {cert.date}
                 </span>
+                {cert.links?.map((link) => (
+                  <a key={link.label} href={link.url} target="_blank" rel="noreferrer" className="link-arrow hidden sm:inline-flex">
+                    {link.label} ↗
+                  </a>
+                ))}
               </div>
-
-              <h3 className="text-base font-bold text-slate-200 grow mb-3">
-                {cert.name}
-              </h3>
-
-              {cert.links && cert.links.length > 0 && (
-                <div className="flex flex-wrap gap-2">
-                  {cert.links.map((link) => (
-                    <a
-                      key={link.label}
-                      href={link.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors border border-cyan-500/30 hover:border-cyan-400/50 rounded-lg px-3 py-1.5"
-                    >
-                      {link.label} →
-                    </a>
-                  ))}
-                </div>
-              )}
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

@@ -4,6 +4,11 @@ import type { Venture } from "./types";
 export const ventures: Venture[] = [
   {
     org: "IDRAK",
+    logo: "/logos/idrak.png",
+    image: {
+      src: "/images/idrak-dashboard.jpg",
+      alt: "IDRAK operations dashboard showing the live packing pipeline and order cards",
+    },
     title: "Co-Founder",
     location: "Toronto, ON",
     period: "Jan 2026 – Present",
@@ -15,8 +20,10 @@ export const ventures: Venture[] = [
       "Designed and shipped a full-stack packing assistant deployed with Formula Scents, a Canadian e-commerce business processing 100–150 orders/day.",
       "System integrates Shopify order ingestion, real-time worker tracking, and an admin analytics dashboard.",
       "Leading architecture decisions, intern coordination, and product direction for a team of 5.",
+      "Won the DaVinci Hackathon with the first version of the system.",
     ],
-    tags: ["Startup Leadership", "Python", "Full-Stack", "Shopify", "AI"],
+    highlights: ["DaVinci Hackathon winner", "100–150 orders/day"],
+    tags: ["Startup Leadership", "TypeScript", "Computer Vision", "VLM", "Shopify"],
     links: [
       { label: "Website", url: "https://idrak.ca/" },
       { label: "Devpost", url: "https://devpost.com/software/idrak" },
@@ -36,7 +43,12 @@ export const ventures: Venture[] = [
       "Built custom backend integrations for automated inventory syncing and email marketing workflows, driving a 65% increase in conversion rate.",
       "Ran end-to-end infrastructure — DNS, HTTPS certificates, CDN caching, and Shopify metaobject data models — alongside a team of 3 across marketing and fulfilment.",
     ],
+    highlights: ["65% conversion lift"],
     tags: ["Entrepreneurship", "Shopify", "E-Commerce", "Full-Stack"],
+    image: {
+      src: "/images/kz-popup.jpg",
+      alt: "Zuhair at the KZ Collections pop-up stall at UTSC",
+    },
     links: [
       { label: "Store", url: "https://kzcollections.ca/" },
       { label: "GitHub", url: "https://github.com/zuhair-mzk/kzcollections" },
@@ -56,6 +68,7 @@ export const ventures: Venture[] = [
       "Secured $4,000 in startup grants and built a waitlist of 20+ freelancers ahead of onboarding.",
       "Managed agile delivery as Scrum Master across a distributed team.",
     ],
+    highlights: ["$4,000 in grants"],
     tags: ["React Native", "Node.js", "MongoDB", "WebSockets", "Scrum"],
     links: [
       {
@@ -66,6 +79,7 @@ export const ventures: Venture[] = [
   },
   {
     org: "The Defy Organization",
+    logo: "/logos/defy.png",
     title: "Co-Founder",
     location: "International (Hybrid)",
     period: "Jun 2019 – Jun 2022",
@@ -80,6 +94,7 @@ export const ventures: Venture[] = [
       "Expanded to 5 countries — UAE, India, Pakistan, U.S., and Egypt — leading 100+ volunteers and reaching 2,000+ beneficiaries.",
       "Featured in international media and invited for UAE TV interviews.",
     ],
+    highlights: ["Princess Diana Award", "5 countries", "$25,000+ raised"],
     tags: ["Nonprofit Leadership", "Social Impact", "Fundraising", "3D Design"],
   },
 ];

@@ -14,7 +14,7 @@ import { site } from "./site";
 export const about = {
   heading: "Outside of work.",
   paragraphs: [
-    "When I'm not working on security or shipping code, I'm usually playing basketball, tennis, or soccer, in the gym, cooking, reading, or travelling somewhere new.",
+    "When I'm not working on security or shipping code, I'm usually playing basketball, tennis, soccer or cricket, cooking for friends on camping trips, or travelling somewhere new. Most recently, an August 2026 trip through Italy, the Alps and the Netherlands.",
     "Always happy to connect — whether that's about security, startups, or whatever you're building.",
   ],
   /** TODO: replace with real headshot once provided. */

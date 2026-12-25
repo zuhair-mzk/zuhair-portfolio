@@ -39,12 +39,35 @@ export interface Project {
   tags: string[];
   links?: Link[];
   timeline?: string;
+  /** Optional photo shown at the top of the card. */
+  image?: { src: string; alt: string };
+  /** Generated thumbnail style, used when there is no photo. */
+  thumb?: ThumbKind;
+  /** Brand icons (files in public/logos/brands) shown on the thumbnail. */
+  badges?: string[];
+  /** Organisation logo (public/logos), shown on community cards. */
+  logo?: string;
 }
+
+export type ThumbKind =
+  | "network"
+  | "terminal"
+  | "router"
+  | "shield"
+  | "chart"
+  | "monitor"
+  | "phone"
+  | "pixels"
+  | "quantum"
+  | "community";
 
 export const projects: Project[] = [
   // ---------------------------------------------------------------- Security
   {
     title: "Network Intrusion Detection System",
+    image: { src: "/images/projects/ids.jpg", alt: "Terminal output of the IDS flagging a port scan and a SYN flood" },
+    thumb: "network",
+    badges: ["python", "docker"],
     category: "Security",
     body: "A from-scratch NIDS combining signature detection with statistical anomaly scoring, validated against real attack traffic.",
     bodyExtended:
@@ -54,18 +77,20 @@ export const projects: Project[] = [
     links: [
       {
         label: "GitHub",
-        url: "https://github.com/mbilal29/Network-Intrusion-Detection-System",
+        url: "https://github.com/zuhair-mzk/IDS",
       },
     ],
     timeline: "Nov – Dec 2025",
   },
   {
     title: "Web & Application Security CTF Portfolio",
+    thumb: "terminal",
+    badges: ["python", "tryhackme"],
     category: "Security",
-    body: "19 capture-the-flag challenges across the OWASP Top 10, each documented with an attack walkthrough and its mitigation.",
+    body: "30+ capture-the-flag challenges across coursework and TryHackMe, covering the OWASP Top 10. The 19 course challenges are each written up with the attack and its fix.",
     bodyExtended:
       "Completed 19 capture-the-flag challenges from UTSC CSCD27, exploiting OWASP Top 10 classes including broken access control, incomplete mediation, SQL injection, XSS, CSRF, and SSL stripping. Built Python tooling for cryptographic attacks. Every challenge is written up with reconnaissance, exploitation methodology, and the defensive countermeasure that closes it — the portfolio is deliberately framed around improving defensive posture rather than offence for its own sake. Alongside the coursework, I run self-directed SIEM investigation exercises on TryHackMe, pivoting on failed logins, privilege changes, and network events using Splunk SPL to identify suspicious account activity.",
-    meta: "19 challenges (UTSC CSCD27) · Python tooling for cryptographic attacks · Self-directed Splunk SPL investigations on TryHackMe",
+    meta: "30+ challenges: 19 in UTSC CSCD27, the rest on TryHackMe · Python tooling for cryptographic attacks · Self-directed Splunk SPL investigations on TryHackMe",
     tags: ["CTF", "OWASP Top 10", "Cryptography", "Splunk SPL", "Python"],
     links: [
       { label: "GitHub", url: "https://github.com/zuhair-mzk/ctf-portfolio" },
@@ -74,6 +99,8 @@ export const projects: Project[] = [
   },
   {
     title: "Software Router & Network Protocol Engineering",
+    thumb: "router",
+    badges: ["linux"],
     category: "Security",
     body: "A production-quality software router in C — 2,000+ lines implementing IPv4 forwarding, ARP, and ICMP — with a 100% test pass rate.",
     bodyExtended:
@@ -90,6 +117,9 @@ export const projects: Project[] = [
   },
   {
     title: "Access Control Hardening & Incident Response Labs",
+    image: { src: "/images/projects/mfa.jpg", alt: "PAM config enabling Google Authenticator and an SSH login prompting for a verification code" },
+    thumb: "shield",
+    badges: ["linux"],
     category: "Security",
     body: "Hardened Linux and Mininet hosts, then correlated packet captures and auth logs to find the indicators of compromise they left behind.",
     bodyExtended:
@@ -108,6 +138,8 @@ export const projects: Project[] = [
   // ---------------------------------------------------------------- Software
   {
     title: "StockSocial",
+    thumb: "chart",
+    badges: ["fastapi", "react"],
     category: "Software",
     body: "A full-stack platform pairing stock portfolio tracking with a social layer — portfolios, analytics, and shared stock lists.",
     bodyExtended:
@@ -121,6 +153,9 @@ export const projects: Project[] = [
   },
   {
     title: "Concurrent System Monitoring Tool",
+    image: { src: "/images/projects/mon.jpg", alt: "Terminal output of sys_stats showing memory samples and CPU usage graph" },
+    thumb: "monitor",
+    badges: ["linux", "docker"],
     category: "Software",
     body: "A Linux system monitor in C that parallelises data collection across processes and reports CPU, memory, and sessions in real time.",
     bodyExtended:
@@ -137,6 +172,8 @@ export const projects: Project[] = [
   },
   {
     title: "CMS Connect",
+    thumb: "phone",
+    badges: ["android"],
     category: "Software",
     body: "An Android app centralising department announcements, events, POSt eligibility checks, and student feedback, built by a team of four.",
     bodyExtended:
@@ -150,6 +187,8 @@ export const projects: Project[] = [
   },
   {
     title: "MIPS Platformer",
+    image: { src: "/images/projects/mips.jpg", alt: "Gameplay, win and game-over screens from the MIPS platformer on the MARS bitmap display" },
+    thumb: "pixels",
     category: "Software",
     body: "A single-screen platformer written entirely in MIPS assembly, rendering straight to a memory-mapped framebuffer.",
     bodyExtended:
@@ -169,6 +208,8 @@ export const projects: Project[] = [
   // ----------------------------------------------------------------- Quantum
   {
     title: "Quantum-Safe Security: PQC vs QKD",
+    thumb: "quantum",
+    badges: ["qiskit", "python"],
     category: "Quantum",
     body: "Undergraduate research comparing quantum key distribution with lattice-based post-quantum cryptography under practical threat models.",
     bodyExtended:
@@ -182,14 +223,20 @@ export const projects: Project[] = [
       },
     ],
     timeline: "2025",
+    image: {
+      src: "/images/research-presentation.jpg",
+      alt: "Zuhair presenting quantum-safe security research at a chalkboard",
+    },
   },
   {
     title: "PennyLane Codebook",
+    thumb: "quantum",
+    badges: ["python"],
     category: "Quantum",
-    body: "Completed every module of Xanadu's PennyLane Codebook, with original solutions to all chapters and exercises.",
+    body: "Completed the Algorithms track of Xanadu's PennyLane Codebook, with original solutions to its exercises.",
     bodyExtended:
-      "Worked through 30+ modules covering quantum computing fundamentals, variational circuits, quantum machine learning, and quantum chemistry simulations. Implemented VQE, QAOA, and quantum neural networks, solving all coding challenges with original solutions and demonstrating circuit construction, parameter optimisation, and gradient-based learning. The repository includes Jupyter notebooks with explanations, visualisations, and performance analysis for each exercise.",
-    meta: "Full completion · 30+ modules · VQE, QAOA, and quantum neural networks",
+      "Worked through the Algorithms track of the PennyLane Codebook, building and analysing quantum circuits for the core quantum algorithms with original solutions to each exercise. The repository includes Jupyter notebooks with explanations and visualisations for the work.",
+    meta: "Algorithms track · Original solutions in Jupyter notebooks",
     tags: ["PennyLane", "Python", "Jupyter", "QML"],
     links: [
       {
@@ -198,9 +245,15 @@ export const projects: Project[] = [
       },
     ],
     timeline: "May – Jul 2025",
+    image: {
+      src: "/images/xanadu-hq.jpg",
+      alt: "Zuhair and other students at Xanadu's quantum computing headquarters in Toronto",
+    },
   },
   {
     title: "Qiskit Global Summer School (2025 & 2026)",
+    thumb: "quantum",
+    badges: ["qiskit"],
     category: "Quantum",
     body: "Two years of IBM's summer school — the 2025 Quantum Excellence badge, then 2026's Quantum Fundamentals track.",
     bodyExtended:
@@ -218,6 +271,9 @@ export const projects: Project[] = [
   },
   {
     title: "Qiskit Fall Fest @ UofT",
+    image: { src: "/images/projects/qiskit-fall-fest.jpg", alt: "Students at the IBM Qiskit Fall Fest hackathon at UofT" },
+    thumb: "quantum",
+    badges: ["qiskit"],
     category: "Quantum",
     body: "Placed 3rd overall building a hybrid quantum-classical learning model in a 24-hour hackathon.",
     bodyExtended:
@@ -236,6 +292,8 @@ export const projects: Project[] = [
   // --------------------------------------------------------------- Community
   {
     title: "Q-SITE — Partnerships & Hackathon Associate",
+    image: { src: "/images/projects/qsite.jpg", alt: "Q-SITE logo" },
+    thumb: "community",
     category: "Community",
     body: "Sponsor outreach and hackathon coordination for Canada's largest student-led quantum computing conference.",
     bodyExtended:
@@ -250,6 +308,8 @@ export const projects: Project[] = [
   },
   {
     title: "Webmaster — UTSC MSA",
+    thumb: "community",
+    badges: ["react"],
     category: "Community",
     body: "Designed, deployed, and maintained the official website for one of UTSC's largest student communities.",
     bodyExtended:
@@ -264,6 +324,7 @@ export const projects: Project[] = [
   },
   {
     title: "Vice President Finance — The Citizens Foundation",
+    thumb: "community",
     category: "Community",
     body: "Led financial planning and fundraising for UTSC's TCF chapter, a charity funding education access.",
     bodyExtended:
@@ -278,6 +339,7 @@ export const projects: Project[] = [
   },
   {
     title: "Camp Events Coordinator — PMCC",
+    thumb: "community",
     category: "Community",
     body: "Ran a 3-day multi-sport tournament for community youth, from bracket design through to prize distribution.",
     bodyExtended:
@@ -288,6 +350,8 @@ export const projects: Project[] = [
   },
   {
     title: "Event Organizer — The Omar Fund",
+    image: { src: "/images/projects/tof.jpg", alt: "The Omar Elhassan Fund logo" },
+    thumb: "community",
     category: "Community",
     body: "Co-organised charity sports tournaments and youth-led fundraisers supporting local families in need.",
     bodyExtended:

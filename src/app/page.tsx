@@ -1,88 +1,68 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import SectionHeading from "@/components/SectionHeading";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
-import AboutSection from "@/components/AboutSection";
-import ProjectsTabs from "@/components/ProjectsTabs";
 import VenturesSection from "@/components/VenturesSection";
+import ProjectsTabs from "@/components/ProjectsTabs";
+import AwardsSection from "@/components/AwardsSection";
 import CertificationsSection from "@/components/CertificationsSection";
-import { site, LAST_UPDATED } from "@/data/site";
-
-const footerLinks = [
-  { label: "Email", url: `mailto:${site.email}`, external: false },
-  { label: "GitHub", url: site.github, external: true },
-  { label: "LinkedIn", url: site.linkedin, external: true },
-  { label: "Instagram", url: site.instagram, external: true },
-  { label: "Devpost", url: site.devpost, external: true },
-];
+import AboutSection from "@/components/AboutSection";
+import ContactSection from "@/components/ContactSection";
+import { site, education, LAST_UPDATED } from "@/data/site";
 
 export default function Home() {
   return (
     <main className="min-h-screen">
       <Header />
-
       <Hero />
 
-      {/* Experience */}
       <section id="experience" className="section">
         <div className="container-main">
-          <p className="section-label mb-2 sm:mb-3 text-xs sm:text-sm">Experience</p>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4">
-            Where I&apos;ve worked.
-          </h2>
-          <p className="text-sm sm:text-base lg:text-xl text-slate-400 max-w-3xl mb-8 sm:mb-12 leading-relaxed">
-            Three security and software co-ops across healthcare supply chain,
-            education IT, and an early-stage startup.
-          </p>
-
+          <SectionHeading
+            index="01"
+            label="Experience"
+            title="Where I've worked."
+            intro="Security and software roles across a fibre ISP, healthcare supply chain, education IT, and early-stage startups."
+          />
           <ExperienceTimeline />
+
+          <div className="mt-12 card p-6 sm:p-7 grid sm:grid-cols-[11rem_1fr] gap-3 sm:gap-8">
+            <p className="font-mono text-xs uppercase tracking-wider text-fg-muted">{education.period}</p>
+            <div>
+              <p className="eyebrow mb-2">Education</p>
+              <h3 className="font-display text-2xl font-medium leading-tight">{education.school}</h3>
+              <p className="text-sm text-fg-muted mt-1">{education.degree}</p>
+              <span className="stat-chip mt-3">{education.award}</span>
+            </div>
+          </div>
         </div>
       </section>
 
       <VenturesSection />
 
-      {/* Projects */}
       <section id="projects" className="section">
         <div className="container-main">
-          <p className="section-label mb-2 sm:mb-3 text-xs sm:text-sm">Selected Work</p>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4">
-            Projects &amp; research.
-          </h2>
-          <p className="text-sm sm:text-base lg:text-xl text-slate-400 max-w-3xl mb-8 sm:mb-12 leading-relaxed">
-            Security tooling, systems and full-stack software, quantum research,
-            and the community work alongside it.
-          </p>
-          
+          <SectionHeading
+            index="03"
+            label="Projects"
+            title="Projects & research."
+            intro="Security tooling, systems and full-stack software, quantum research, and the community work alongside it."
+          />
           <ProjectsTabs />
         </div>
       </section>
 
+      <AwardsSection />
       <CertificationsSection />
-
       <AboutSection />
+      <ContactSection />
 
-      {/* Footer */}
-      <footer className="border-t border-cyan-500/10 py-8 text-xs text-slate-400">
-        <div className="container-main flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <footer className="border-t border-line py-8 text-xs text-fg-muted">
+        <div className="container-main flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <p>
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
+            © {new Date().getFullYear()} {site.name} · Built with Next.js
           </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            {footerLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.url}
-                {...(link.external
-                  ? { target: "_blank", rel: "noreferrer" }
-                  : {})}
-                className="hover:text-cyan-300 transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-
-          <p className="text-slate-500">Last updated: {LAST_UPDATED}</p>
+          <p className="font-mono">Last updated {LAST_UPDATED}</p>
         </div>
       </footer>
     </main>

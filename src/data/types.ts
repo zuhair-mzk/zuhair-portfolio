@@ -17,6 +17,16 @@ export interface Role {
   bullets: string[];
   tags: string[];
   links?: Link[];
+  /** One plain-language line shown before the details. */
+  summary?: string;
+  /** Short numeric callouts, e.g. "750+ users". */
+  highlights?: string[];
+  /** Small badge next to the dates, e.g. "Starting Jan 2027". */
+  badge?: string;
+  /** Optional photo shown with the entry. */
+  image?: { src: string; alt: string };
+  /** Logo file in public/logos/ (square, transparent PNG or SVG). Falls back to a monogram. */
+  logo?: string;
 }
 
 export interface Venture extends Role {

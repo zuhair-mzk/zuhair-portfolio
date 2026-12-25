@@ -3,7 +3,7 @@
  * Update LAST_UPDATED whenever content changes; the footer reads it from here.
  */
 
-export const LAST_UPDATED = "September 2026";
+export const LAST_UPDATED = "December 2026";
 
 export const site = {
   name: "Zuhair Khan",
@@ -11,7 +11,8 @@ export const site = {
   tagline:
     "Final-year CS student at UofT focused on cybersecurity. I also build software and start companies.",
   pillars: ["Security", "Software", "Startups"],
-  seekingLine: "Seeking Winter 2027 cybersecurity co-op roles in Toronto.",
+  seekingLine: "Joining telMAX as a Cyber & IT Security Associate in January 2027.",
+  resume: "/resume/cybersecurity.pdf",
   email: "zuhair.khan@mail.utoronto.ca",
   github: "https://github.com/zuhair-mzk",
   linkedin: "https://www.linkedin.com/in/zuhair-khan-3aab98373/",
