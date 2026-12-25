@@ -17,7 +17,6 @@ export interface Photo {
 
 export const gallery: Photo[] = [
   { src: "/images/basketball.jpg", alt: "Zuhair holding the Interhouse Cup trophy in a UTSC basketball jersey", caption: "Interhouse Cup, UTSC basketball" },
-  { src: "/images/gallery/umrah.jpg", alt: "Zuhair and friends at night during Umrah", caption: "Umrah with the brothers", wide: true },
   { src: "/images/gallery/cabin-cooking.jpg", alt: "Friends gathered around a table of noodles Zuhair cooked at a cabin", caption: "Cooking for the crew at the cabin" },
   { src: "/images/gallery/camp-poker.jpg", video: "/videos/camp-poker.mp4", alt: "Short clip of a poker game with friends at the cabin", caption: "Cabin poker night" },
   { src: "/images/gallery/alps.jpg", alt: "Zuhair looking out over a turquoise alpine lake surrounded by mountains", caption: "Up in the Alps" },
