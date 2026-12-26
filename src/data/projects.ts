@@ -65,7 +65,7 @@ export const projects: Project[] = [
   // ---------------------------------------------------------------- Security
   {
     title: "Network Intrusion Detection System",
-    image: { src: "/images/projects/ids.jpg", alt: "Terminal output of the IDS flagging a port scan and a SYN flood" },
+    image: { src: "/images/projects/ids-report.jpg", alt: "The IDS HTML report: detections by attack type and alert distribution across port scans, SYN and ICMP floods, and DNS tunneling" },
     thumb: "network",
     badges: ["python", "docker"],
     category: "Security",
@@ -99,6 +99,7 @@ export const projects: Project[] = [
   },
   {
     title: "Software Router & Network Protocol Engineering",
+    image: { src: "/images/projects/router.jpg", alt: "Mininet tree topology in MiniEdit beside a terminal running ping and iperf between hosts" },
     thumb: "router",
     badges: ["linux"],
     category: "Security",
@@ -138,6 +139,7 @@ export const projects: Project[] = [
   // ---------------------------------------------------------------- Software
   {
     title: "StockSocial",
+    image: { src: "/images/projects/stocksocial.jpg", alt: "StockSocial dashboard listing portfolios, and a portfolio page with cash management and holdings" },
     thumb: "chart",
     badges: ["fastapi", "react"],
     category: "Software",
