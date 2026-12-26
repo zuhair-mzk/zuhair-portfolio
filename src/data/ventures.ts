@@ -37,11 +37,11 @@ export const ventures: Venture[] = [
     start: "2024-07",
     status: "past",
     summary:
-      "Traditional clothing brand — Moroccan thobes, farwas, and other premium cultural wear.",
+      "Traditional clothing brand selling Moroccan thobes, farwas, and other premium cultural wear.",
     bullets: [
       "Architected and managed a production Shopify storefront, integrating payments, inventory, analytics, and third-party services.",
       "Built custom backend integrations for automated inventory syncing and email marketing workflows, driving a 65% increase in conversion rate.",
-      "Ran end-to-end infrastructure — DNS, HTTPS certificates, CDN caching, and Shopify metaobject data models — alongside a team of 3 across marketing and fulfilment.",
+      "Ran end-to-end infrastructure (DNS, HTTPS certificates, CDN caching, and Shopify metaobject data models) alongside a team of 3 across marketing and fulfilment.",
     ],
     highlights: ["65% conversion lift"],
     tags: ["Entrepreneurship", "Shopify", "E-Commerce", "Full-Stack"],
@@ -56,6 +56,11 @@ export const ventures: Venture[] = [
   },
   {
     org: "Quotis",
+    logo: "/logos/quotis.png",
+    image: {
+      src: "/images/quotis-app.jpg",
+      alt: "Quotis app screens: login, service categories, and provider search",
+    },
     title: "Co-Founder & Tech Lead",
     location: "Toronto, ON",
     period: "Mar 2024 – Aug 2024",
@@ -95,7 +100,7 @@ export const ventures: Venture[] = [
       "Founded and led an organisation delivering 3D-designed and manufactured aid, sanitary resources, and food support.",
       "Princess Diana Award recipient; Global Social Leaders Competition semi-finalist in the Impact category, commended by judges among 438 teams worldwide.",
       "Raised $25,000+ through 8 corporate sponsorships and partnerships.",
-      "Expanded to 5 countries — UAE, India, Pakistan, U.S., and Egypt — with a 105-member volunteer network reaching 2,000+ beneficiaries.",
+      "Expanded to 5 countries (UAE, India, Pakistan, U.S., and Egypt) with a 105-member volunteer network reaching 2,000+ beneficiaries.",
       "Featured twice in Khaleej Times and interviewed by UAE TV.",
     ],
     links: [

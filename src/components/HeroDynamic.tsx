@@ -24,9 +24,8 @@ function useReducedMotion() {
 /* ------------------------------------------------------------------ */
 const CARDS = [
   { src: "/images/hero/rome.jpg", alt: "Zuhair on the Tiber riverside in Rome at night", caption: "Rome" },
-  { src: "/images/hero/como.jpg", alt: "Zuhair at a café on Lake Como", caption: "Lake Como" },
   { src: "/images/research-presentation.jpg", alt: "Zuhair presenting research at a chalkboard", caption: "CMS Research Symposium" },
-  { src: "/images/hero/basketball.jpg", alt: "Zuhair holding the UTSC Interhouse Cup trophy", caption: "Interhouse Cup" },
+  { src: "/images/hero/basketball.jpg", alt: "Zuhair holding the UTSC Interhouse Cup trophy", caption: "Basketball" },
   { src: "/images/xanadu-hq.jpg", alt: "Zuhair with other students at Xanadu's quantum computing headquarters", caption: "Xanadu HQ" },
 ];
 // Resting pose for each depth in the stack: [rotate deg, x %, y %, scale]
@@ -35,7 +34,6 @@ const POSE: [number, number, number, number][] = [
   [7, 13, -3, 0.94],
   [-9, -13, -5, 0.9],
   [12, 7, -9, 0.86],
-  [-6, -6, -11, 0.82],
 ];
 
 export function PostcardStack() {
