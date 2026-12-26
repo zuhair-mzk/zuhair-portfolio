@@ -1,4 +1,4 @@
-import { NetworkField, OrbitPortrait, RotatingLine } from "./HeroDynamic";
+import { NetworkField, PostcardStack } from "./HeroDynamic";
 import SocialLinks from "./SocialLinks";
 import { site } from "@/data/site";
 
@@ -22,10 +22,6 @@ export default function Hero() {
           <h1 className="font-display text-6xl sm:text-7xl lg:text-8xl font-medium tracking-tight leading-[0.95] mb-6">
             Zuhair Khan<span className="text-accent">.</span>
           </h1>
-
-          <div className="mb-5">
-            <RotatingLine />
-          </div>
 
           <p className="text-lg sm:text-xl text-fg-body leading-relaxed max-w-xl mb-6">
             {site.tagline}
@@ -72,7 +68,7 @@ export default function Hero() {
 
         {/* Portrait */}
         <div className="rise order-first lg:order-none px-10 sm:px-16 lg:px-4 max-w-[22rem] sm:max-w-md lg:max-w-none mx-auto w-full" style={{ animationDelay: "120ms" }}>
-          <OrbitPortrait />
+          <PostcardStack />
         </div>
       </div>
 

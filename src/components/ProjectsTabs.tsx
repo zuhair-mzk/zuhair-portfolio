@@ -157,7 +157,19 @@ function ProjectCard({
 
   return (
     <article className="card overflow-hidden flex flex-col w-full group hover:border-line-strong transition-colors">
-      {!project.image && project.thumb && (
+      {!project.image && project.logo && (
+        <div className="relative aspect-[2/1] overflow-hidden border-b border-line bg-surface-2 flex items-center justify-center">
+          <div
+            className="absolute inset-0"
+            style={{ backgroundImage: "radial-gradient(circle at 80% 15%, var(--accent-soft), transparent 60%)" }}
+            aria-hidden="true"
+          />
+          <span className="relative w-24 h-24 rounded-2xl bg-white border border-line shadow-md overflow-hidden flex items-center justify-center">
+            <Image src={project.logo} alt="" width={96} height={96} className="object-contain p-2 w-full h-full" />
+          </span>
+        </div>
+      )}
+      {!project.image && !project.logo && project.thumb && (
         <div className="relative aspect-[2/1] overflow-hidden border-b border-line">
           <ProjectThumb kind={project.thumb} badges={project.badges} />
         </div>
@@ -171,6 +183,11 @@ function ProjectCard({
             sizes="(min-width: 1024px) 24rem, (min-width: 768px) 45vw, 85vw"
             className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
           />
+          {project.logo && (
+            <span className="absolute left-3 bottom-3 w-10 h-10 rounded-xl bg-white border border-line shadow-md overflow-hidden flex items-center justify-center">
+              <Image src={project.logo} alt="" width={40} height={40} className="object-contain p-1 w-full h-full" />
+            </span>
+          )}
         </div>
       )}
 

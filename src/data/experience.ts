@@ -36,6 +36,7 @@ export const experience: Role[] = [
       "Wrote an executive security checklist mapped to NIST CSF and prototyped a monitoring dashboard that flags vendor outages, new CVEs, and breached accounts.",
     ],
     tags: ["Security Assessment", "CVE Triage", "TLS", "NIST CSF", "AppSec"],
+    links: [{ label: "LUCA Theory", url: "https://lucatheory.com" }],
   },
   {
     org: "Mohawk Medbuy Corporation",
@@ -60,6 +61,7 @@ export const experience: Role[] = [
       "Entra ID",
       "Security Operations",
     ],
+    links: [{ label: "Mohawk Medbuy", url: "https://www.mohawkmedbuy.ca" }],
   },
   {
     org: "University of Toronto Schools",
@@ -77,6 +79,7 @@ export const experience: Role[] = [
       "Contributed to in-house C#/.NET web applications using Entity Framework, SQL Server, GraphQL, and Blazor — including a barcode-based asset tracker — supporting Azure DevOps release workflows through improved logging and PowerShell automation.",
     ],
     tags: ["SIEM", "Suricata", "Active Directory", "C#/.NET", "Blazor", "IT Support"],
+    links: [{ label: "UTS", url: "https://www.utschools.ca" }],
   },
   {
     org: "Offline Social Network Inc.",

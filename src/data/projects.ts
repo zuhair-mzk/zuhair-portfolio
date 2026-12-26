@@ -275,10 +275,10 @@ export const projects: Project[] = [
     thumb: "quantum",
     badges: ["qiskit"],
     category: "Quantum",
-    body: "Placed 3rd overall building a hybrid quantum-classical learning model in a 24-hour hackathon.",
+    body: "Built a hybrid quantum-classical learning model in a 24-hour hackathon.",
     bodyExtended:
-      "A 24-hour hackathon focused on quantum machine learning. Our team built a hybrid model combining variational quantum circuits with classical neural network layers for classification, using quantum feature maps to encode classical data into quantum states and parameterised circuits to extract quantum features. Benchmarked against purely classical approaches, reaching competitive accuracy with a reduced parameter count, and integrated Qiskit's simulation tooling with PennyLane's differentiable programming framework. Placed 3rd out of 30+ teams.",
-    meta: "3rd overall out of 30+ teams",
+      "A 24-hour hackathon focused on quantum machine learning. Our team built a hybrid model combining variational quantum circuits with classical neural network layers for classification, using quantum feature maps to encode classical data into quantum states and parameterised circuits to extract quantum features. Benchmarked against purely classical approaches, reaching competitive accuracy with a reduced parameter count, and integrated Qiskit's simulation tooling with PennyLane's differentiable programming framework.",
+    meta: "24-hour hackathon",
     tags: ["Qiskit", "PennyLane", "QML", "Hackathon"],
     links: [
       {
@@ -308,6 +308,8 @@ export const projects: Project[] = [
   },
   {
     title: "Webmaster — UTSC MSA",
+    logo: "/logos/msa.png",
+    image: { src: "/images/projects/msa-site.jpg", alt: "Homepage of the UTSC MSA website" },
     thumb: "community",
     badges: ["react"],
     category: "Community",
@@ -324,6 +326,7 @@ export const projects: Project[] = [
   },
   {
     title: "Vice President Finance — The Citizens Foundation",
+    logo: "/logos/tcf.png",
     thumb: "community",
     category: "Community",
     body: "Led financial planning and fundraising for UTSC's TCF chapter, a charity funding education access.",

@@ -5,7 +5,6 @@ import SectionHeading from "@/components/SectionHeading";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
 import VenturesSection from "@/components/VenturesSection";
 import ProjectsTabs from "@/components/ProjectsTabs";
-import AwardsSection from "@/components/AwardsSection";
 import CertificationsSection from "@/components/CertificationsSection";
 import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
@@ -61,7 +60,6 @@ export default function Home() {
         </div>
       </section>
 
-      <AwardsSection />
       <CertificationsSection />
       <AboutSection />
       <ContactSection />

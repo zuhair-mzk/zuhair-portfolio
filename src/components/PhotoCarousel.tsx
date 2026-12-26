@@ -65,7 +65,7 @@ export default function PhotoCarousel() {
     <div>
       <div
         ref={track}
-        className="no-scrollbar flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2"
+        className="no-scrollbar flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth px-1 pb-2"
         aria-label="Photo carousel"
         tabIndex={0}
         onMouseEnter={() => (paused.current = true)}
@@ -77,10 +77,12 @@ export default function PhotoCarousel() {
         {gallery.map((photo, i) => (
           <figure
             key={photo.src}
-            className={`relative shrink-0 snap-start rounded-2xl overflow-hidden border border-line group h-[22rem] sm:h-[24rem] ${
-              photo.wide ? "w-[88%] sm:w-[32rem]" : "w-[70%] sm:w-[18rem]"
+            className={`polaroid relative shrink-0 snap-start rounded-xl bg-[#fbfaf7] p-2.5 pb-11 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.5)] group my-4 h-[24rem] sm:h-[26rem] ${
+              photo.wide ? "w-[88%] sm:w-[32rem]" : "w-[72%] sm:w-[18.5rem]"
             }`}
+            style={{ ["--tilt" as string]: `${i % 2 ? 1.6 : -1.4}deg` }}
           >
+            <div className="relative w-full h-full rounded-lg overflow-hidden">
             {photo.video ? (
               <video
                 src={photo.video}
@@ -104,8 +106,9 @@ export default function PhotoCarousel() {
                 className="object-cover group-hover:scale-[1.04] transition-transform duration-700"
               />
             )}
+            </div>
             {photo.caption && (
-              <figcaption className="absolute inset-x-0 bottom-0 p-4 pt-12 bg-gradient-to-t from-black/70 to-transparent text-sm font-medium text-white">
+              <figcaption className="absolute left-4 right-4 bottom-3 truncate font-display italic text-[16px] text-[#2b2a27]">
                 {photo.caption}
               </figcaption>
             )}
