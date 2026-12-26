@@ -342,6 +342,7 @@ export const projects: Project[] = [
   },
   {
     title: "Camp Events Coordinator — PMCC",
+    logo: "/logos/pmcc.png",
     thumb: "community",
     category: "Community",
     body: "Ran a 3-day multi-sport tournament for community youth, from bracket design through to prize distribution.",
