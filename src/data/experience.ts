@@ -21,7 +21,7 @@ export const experience: Role[] = [
     links: [{ label: "telMAX", url: "https://www.telmax.com" }],
   },
   {
-    org: "LUCA Theory (Riipen Level UP)",
+    org: "LUCA Theory",
     logo: "/logos/luca.png",
     title: "Security Engineering Intern (Part-Time Contract)",
     location: "Remote",
@@ -39,6 +39,7 @@ export const experience: Role[] = [
   },
   {
     org: "Mohawk Medbuy Corporation",
+    logo: "/logos/mmc.png",
     title: "Network & Cloud Security Co-op",
     location: "Toronto, ON (Hybrid)",
     period: "May 2026 – Aug 2026",
@@ -62,6 +63,7 @@ export const experience: Role[] = [
   },
   {
     org: "University of Toronto Schools",
+    logo: "/logos/uts.png",
     title: "IT Systems & Software Engineering Co-op",
     location: "Toronto, ON (On-site)",
     period: "Jan 2026 – Apr 2026",

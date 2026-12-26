@@ -80,6 +80,10 @@ export const ventures: Venture[] = [
   {
     org: "The Defy Organization",
     logo: "/logos/defy.png",
+    image: {
+      src: "/images/defy-khaleej.jpg",
+      alt: "Defy volunteers handing out sanitary supplies to sanitation workers",
+    },
     title: "Co-Founder",
     location: "International (Hybrid)",
     period: "Jun 2019 – Jun 2022",
@@ -89,10 +93,16 @@ export const ventures: Venture[] = [
       "Global social impact organisation supporting orphans, labour workers, and people with disabilities.",
     bullets: [
       "Founded and led an organisation delivering 3D-designed and manufactured aid, sanitary resources, and food support.",
-      "Princess Diana Award recipient; Global Social Leaders Competition semi-finalist in the Impact category, among the top teams of 438 worldwide.",
+      "Princess Diana Award recipient; Global Social Leaders Competition semi-finalist in the Impact category, commended by judges among 438 teams worldwide.",
       "Raised $25,000+ through 8 corporate sponsorships and partnerships.",
-      "Expanded to 5 countries — UAE, India, Pakistan, U.S., and Egypt — leading 100+ volunteers and reaching 2,000+ beneficiaries.",
-      "Featured in international media and invited for UAE TV interviews.",
+      "Expanded to 5 countries — UAE, India, Pakistan, U.S., and Egypt — with a 105-member volunteer network reaching 2,000+ beneficiaries.",
+      "Featured twice in Khaleej Times and interviewed by UAE TV.",
+    ],
+    links: [
+      {
+        label: "Khaleej Times",
+        url: "https://www.khaleejtimes.com/news/uae-indian-pakistani-students-team-up-to-help-orphans-labourers",
+      },
     ],
     highlights: ["Princess Diana Award", "5 countries", "$25,000+ raised"],
     tags: ["Nonprofit Leadership", "Social Impact", "Fundraising", "3D Design"],

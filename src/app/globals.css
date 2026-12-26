@@ -356,13 +356,13 @@ details[open] .details-chevron {
   will-change: transform;
 }
 .cursor-dot {
-  width: 6px;
-  height: 6px;
+  width: 9px;
+  height: 9px;
+  transition: opacity 0.2s ease, transform 0.12s ease-out, background-color 0.2s ease;
   background: var(--accent);
 }
 .cursor-dot--hover {
-  width: 4px;
-  height: 4px;
+  background: color-mix(in srgb, var(--accent) 70%, transparent);
 }
 .cursor-ring {
   width: 34px;
@@ -404,3 +404,27 @@ details[open] .details-chevron {
     opacity: 1;
   }
 }
+
+/* ---------- Hero motion (HeroDynamic.tsx) ---------- */
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes orbit-unspin { to { transform: rotate(-360deg); } }
+.orbit { animation: orbit-spin 70s linear infinite; }
+.orbit-counter { animation: orbit-unspin 70s linear infinite; }
+.orbit:hover, .orbit:hover .orbit-counter { animation-play-state: paused; }
+@keyframes halo-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.08); }
+}
+.hero-halo {
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 45%, transparent) 0%, transparent 68%);
+  filter: blur(28px);
+  animation: halo-pulse 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit, .orbit-counter, .hero-halo { animation: none; }
+}
+
+/* Logo caret blink */
+@keyframes logo-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+.logo-caret { animation: logo-blink 1.1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .logo-caret { animation: none; } }

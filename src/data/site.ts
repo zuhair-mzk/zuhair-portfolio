@@ -27,4 +27,5 @@ export const education = {
   degree: "Honours B.Sc. Computer Science — Software Engineering Specialist (Co-op)",
   period: "Sep 2022 – Apr 2027 (expected)",
   award: "University of Toronto Scholar Award — $7,500 merit scholarship (top 3%)",
+  image: { src: "/images/utsc-campus.jpg", alt: "Path through the UTSC campus in autumn" },
 } as const;

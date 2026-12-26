@@ -8,7 +8,7 @@ import OrgLogo from "./OrgLogo";
 /** Short labels for the timeline track. */
 const shortName: Record<string, string> = {
   "telMAX Inc.": "telMAX",
-  "LUCA Theory (Riipen Level UP)": "LUCA Theory",
+  "LUCA Theory": "LUCA Theory",
   "Mohawk Medbuy Corporation": "Mohawk Medbuy",
   "University of Toronto Schools": "UTS",
   "Offline Social Network Inc.": "Offline",

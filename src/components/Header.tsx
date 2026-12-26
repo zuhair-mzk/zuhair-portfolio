@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import { site } from "@/data/site";
 
@@ -35,8 +36,11 @@ export default function Header() {
       }`}
     >
       <div className="container-main flex items-center justify-between h-16">
-        <a href="#top" className="font-display text-2xl italic font-semibold tracking-tight">
-          zk<span className="text-accent">.</span>
+        <a href="#top" className="group flex items-center gap-2.5" aria-label="Zuhair Khan, back to top">
+          <Logo />
+          <span className="hidden sm:block font-display text-lg font-medium tracking-tight text-fg-strong">
+            Zuhair Khan
+          </span>
         </a>
 
         <nav className="hidden md:flex items-center gap-7 text-sm text-fg-muted">

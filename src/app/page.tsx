@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import SectionHeading from "@/components/SectionHeading";
@@ -26,10 +27,18 @@ export default function Home() {
           />
           <ExperienceTimeline />
 
-          <div className="mt-12 card p-6 sm:p-7 grid sm:grid-cols-[11rem_1fr] gap-3 sm:gap-8">
-            <p className="font-mono text-xs uppercase tracking-wider text-fg-muted">{education.period}</p>
-            <div>
-              <p className="eyebrow mb-2">Education</p>
+          <div className="mt-12 card overflow-hidden grid sm:grid-cols-[18rem_1fr]">
+            <div className="relative aspect-[16/9] sm:aspect-auto sm:min-h-[12rem]">
+              <Image
+                src={education.image.src}
+                alt={education.image.alt}
+                fill
+                sizes="(min-width: 640px) 18rem, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="p-6 sm:p-7">
+              <p className="eyebrow mb-2">Education · {education.period}</p>
               <h3 className="font-display text-2xl font-medium leading-tight">{education.school}</h3>
               <p className="text-sm text-fg-muted mt-1">{education.degree}</p>
               <span className="stat-chip mt-3">{education.award}</span>

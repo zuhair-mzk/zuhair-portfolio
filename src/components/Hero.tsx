@@ -1,20 +1,20 @@
-import Image from "next/image";
-
+import { NetworkField, OrbitPortrait, RotatingLine } from "./HeroDynamic";
 import SocialLinks from "./SocialLinks";
 import { site } from "@/data/site";
 
 /** Headline numbers. Every figure here is on the resume. */
 const stats = [
-  { value: "4", label: "security & software roles" },
-  { value: "750+", label: "users' access managed at UTS" },
-  { value: "75+", label: "hospitals' ERP access reviewed" },
+  { value: "5", label: "security & software roles, from telMAX back" },
   { value: "30+", label: "CTF challenges solved" },
+  { value: "750+ · 75+", label: "users and hospitals in my IAM scope (UTS, Mohawk Medbuy)" },
+  { value: "4", label: "ventures started, from Defy to IDRAK" },
 ];
 
 export default function Hero() {
   return (
-    <section id="top" className="pt-10 sm:pt-16 pb-16 sm:pb-20">
-      <div className="container-main grid gap-12 lg:gap-10 lg:grid-cols-[1.25fr_1fr] items-center">
+    <section id="top" className="relative overflow-hidden pt-10 sm:pt-16 pb-16 sm:pb-20">
+      <NetworkField />
+      <div className="relative container-main grid gap-12 lg:gap-10 lg:grid-cols-[1.25fr_1fr] items-center">
         {/* Copy */}
         <div className="rise">
           <p className="eyebrow mb-5">{site.pillars.join(" · ")}</p>
@@ -22,6 +22,10 @@ export default function Hero() {
           <h1 className="font-display text-6xl sm:text-7xl lg:text-8xl font-medium tracking-tight leading-[0.95] mb-6">
             Zuhair Khan<span className="text-accent">.</span>
           </h1>
+
+          <div className="mb-5">
+            <RotatingLine />
+          </div>
 
           <p className="text-lg sm:text-xl text-fg-body leading-relaxed max-w-xl mb-6">
             {site.tagline}
@@ -66,43 +70,14 @@ export default function Hero() {
           <SocialLinks />
         </div>
 
-        {/* Photo collage */}
-        <div className="relative mx-auto w-full max-w-sm lg:max-w-none rise" style={{ animationDelay: "120ms" }}>
-          <div className="relative aspect-[4/5] w-[82%] ml-auto rounded-[1.75rem] overflow-hidden border border-line shadow-2xl">
-            <Image
-              src="/images/portrait.jpg"
-              alt="Zuhair Khan sitting on a lakeside dock"
-              fill
-              priority
-              sizes="(min-width: 1024px) 26rem, 80vw"
-              className="object-cover"
-            />
-          </div>
-          <figure className="absolute -left-1 bottom-10 w-[46%] rotate-[-5deg] rounded-xl overflow-hidden border-4 border-surface shadow-xl">
-            <Image
-              src="/images/research-presentation.jpg"
-              alt="Zuhair presenting research at a chalkboard"
-              width={600}
-              height={450}
-              sizes="14rem"
-              className="w-full h-auto"
-            />
-          </figure>
-          <figure className="absolute -left-4 top-6 w-[40%] rotate-[4deg] rounded-xl overflow-hidden border-4 border-surface shadow-xl">
-            <Image
-              src="/images/xanadu-hq.jpg"
-              alt="Zuhair with other students at Xanadu's quantum computing headquarters"
-              width={600}
-              height={450}
-              sizes="12rem"
-              className="w-full h-auto"
-            />
-          </figure>
+        {/* Portrait */}
+        <div className="rise order-first lg:order-none px-10 sm:px-16 lg:px-4 max-w-[22rem] sm:max-w-md lg:max-w-none mx-auto w-full" style={{ animationDelay: "120ms" }}>
+          <OrbitPortrait />
         </div>
       </div>
 
       {/* Stats */}
-      <div className="container-main mt-16">
+      <div className="relative container-main mt-16">
         <dl className="grid grid-cols-2 lg:grid-cols-4 border-y border-line">
           {stats.map((stat, i) => (
             <div

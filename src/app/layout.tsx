@@ -3,13 +3,13 @@ import "./globals.css";
 import PointerEffects from "@/components/PointerEffects";
 
 export const metadata: Metadata = {
-  title: "Zuhair Khan – Security · Software · Startups",
+  title: "Zuhair Khan",
   metadataBase: new URL("https://zuhairkhan.ca"),
   openGraph: {
     title: "Zuhair Khan",
     description:
       "Final-year CS student at UofT focused on cybersecurity. I also build software and start companies.",
-    images: ["/images/portrait.jpg"],
+    images: ["/images/hero/rome.jpg"],
   },
   description:
     "Final-year CS student at UofT focused on cybersecurity. I also build software and start companies.",

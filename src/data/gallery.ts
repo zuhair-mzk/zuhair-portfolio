@@ -28,5 +28,6 @@ export const gallery: Photo[] = [
   { src: "/images/gallery/camp-breakfast.jpg", alt: "A table of breakfast cooked on a camping trip: noodles, eggs, grilled beef and salad", caption: "Camp breakfast, made from scratch", wide: true },
   { src: "/images/gallery/xanadu-visit.jpg", alt: "Zuhair with a group in front of Xanadu's Borealis quantum computer", caption: "Visiting Xanadu's Borealis", wide: true },
   { src: "/images/gallery/soccer.jpg", alt: "Zuhair and a friend on the soccer field in UTSC pinnies", caption: "Soccer at UTSC" },
+  { src: "/images/gallery/tennis-court.jpg", alt: "The UTSC tennis courts on a sunny day", caption: "UTSC courts: I play here and supervise them" },
   { src: "/images/gallery/cricket-nets.jpg", alt: "Friends padding up in the cricket nets", caption: "Cricket net session" },
 ];

@@ -14,8 +14,13 @@ function VentureCard({ venture, featured }: { venture: Venture; featured?: boole
             alt={venture.image.alt}
             fill
             sizes="(min-width: 1024px) 36rem, 100vw"
-            className="object-cover object-left-top"
+            className={`object-cover ${featured ? "object-left-top" : ""}`}
           />
+          {venture.logo && (
+            <span className="absolute left-3 bottom-3 w-11 h-11 rounded-xl bg-white border border-line shadow-md flex items-center justify-center overflow-hidden">
+              <Image src={venture.logo} alt="" width={44} height={44} className="object-contain p-1.5 w-full h-full" />
+            </span>
+          )}
         </div>
       ) : (
         <div
