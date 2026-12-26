@@ -43,17 +43,47 @@ export default function PhotoCarousel() {
   // Drift forward on its own every few seconds while on screen; pauses on
   // hover, touch or focus, and never runs with reduced motion.
   const goRef = useRef(go);
+  const indexRef = useRef(index);
   useEffect(() => {
     goRef.current = go;
+    indexRef.current = index;
   });
+
+  // Only play clips while they are on screen, so they don't all download
+  // and run at page load.
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const vids = Array.from(el.querySelectorAll("video"));
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        }),
+      { threshold: 0.5 },
+    );
+    vids.forEach((v) => io.observe(v));
+    return () => io.disconnect();
+  }, []);
   useEffect(() => {
     const el = track.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let visible = false;
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.4 });
     io.observe(el);
+    // Video tiles hold for a few extra beats so the clip can actually play.
+    let held = 0;
     const t = setInterval(() => {
-      if (visible && !paused.current && !document.hidden) goRef.current(1);
+      if (!visible || paused.current || document.hidden) return;
+      const current = el.children[indexRef.current] as HTMLElement | undefined;
+      if (current?.dataset.video && held < 2) {
+        held++;
+        return;
+      }
+      held = 0;
+      goRef.current(1);
     }, 3800);
     return () => {
       clearInterval(t);
@@ -77,6 +107,7 @@ export default function PhotoCarousel() {
         {gallery.map((photo, i) => (
           <figure
             key={photo.src}
+            data-video={photo.video ? "1" : undefined}
             className={`polaroid relative shrink-0 snap-start rounded-xl bg-[#fbfaf7] p-2.5 pb-11 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.5)] group my-4 h-[24rem] sm:h-[26rem] ${
               photo.wide ? "w-[88%] sm:w-[32rem]" : "w-[72%] sm:w-[18.5rem]"
             }`}
@@ -87,11 +118,10 @@ export default function PhotoCarousel() {
               <video
                 src={photo.video}
                 poster={photo.src}
-                autoPlay
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="none"
                 aria-label={photo.alt}
                 className="absolute inset-0 w-full h-full object-cover"
               />

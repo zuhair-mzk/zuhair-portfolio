@@ -231,6 +231,13 @@ body::before {
   border-bottom: 1px solid var(--border);
   padding-bottom: 1px;
   transition: color 0.2s, border-color 0.2s;
+  position: relative;
+}
+/* Bigger touch target without changing the look. */
+.link-arrow::before {
+  content: "";
+  position: absolute;
+  inset: -10px -4px;
 }
 .link-arrow:hover {
   color: var(--accent);

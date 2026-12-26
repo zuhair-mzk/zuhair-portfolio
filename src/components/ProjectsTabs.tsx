@@ -217,7 +217,7 @@ function ProjectCard({
             <button
               onClick={onToggle}
               aria-expanded={isExpanded}
-              className="text-sm font-semibold text-fg hover:text-accent transition-colors mb-4"
+              className="py-2 -mt-2 mb-2 text-sm font-semibold text-fg hover:text-accent transition-colors"
             >
               {isExpanded ? "Show less ↑" : "Read more ↓"}
             </button>

@@ -206,7 +206,7 @@ export default function ExperienceTimeline() {
           <button
             onClick={() => go(active - 1)}
             disabled={active === 0}
-            className="text-sm font-semibold text-fg-muted hover:text-accent disabled:opacity-30 disabled:hover:text-fg-muted transition-colors"
+            className="py-2 -my-2 text-sm font-semibold text-fg-muted hover:text-accent disabled:opacity-30 disabled:hover:text-fg-muted transition-colors"
           >
             ← {active > 0 ? shortName[roles[active - 1].org] ?? roles[active - 1].org : "Earlier"}
           </button>
@@ -216,7 +216,7 @@ export default function ExperienceTimeline() {
           <button
             onClick={() => go(active + 1)}
             disabled={active === roles.length - 1}
-            className="text-sm font-semibold text-fg-muted hover:text-accent disabled:opacity-30 disabled:hover:text-fg-muted transition-colors"
+            className="py-2 -my-2 text-sm font-semibold text-fg-muted hover:text-accent disabled:opacity-30 disabled:hover:text-fg-muted transition-colors"
           >
             {active < roles.length - 1 ? shortName[roles[active + 1].org] ?? roles[active + 1].org : "Later"} →
           </button>
