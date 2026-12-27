@@ -7,7 +7,8 @@
 /*
  * Theme tokens.
  *
- * Dark is the default. Light is opt-in via [data-theme="light"] on <html>,
+ * Light is the default (data-theme="light" on <html>); dark is the toggle.
+ * :root holds the dark tokens and [data-theme="light"] overrides them,
  * set by ThemeToggle and by the no-flash script in layout.tsx.
  *
  * Dark: warm near-black with a soft blue accent.

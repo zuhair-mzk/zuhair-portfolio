@@ -15,9 +15,9 @@ This replaces the current quantum-first framing. Tagline to reuse:
 
 Target: Winter 2027 cybersecurity co-op roles in Toronto.
 
-Visual direction: **dark theme stays the default.** Add a light/dark toggle; light mode matches the LinkedIn banner — off-white background (#F1F1EE), near-black text, one blue accent (#285AA0). Both themes use a serif display font (Latin Modern Roman / a similar serif such as "Newsreader" or "Source Serif") + clean sans for body, minimal, lots of whitespace. The quantum circuit motif can appear once, subtly (e.g. hero background or quantum section header) — not everywhere.
+Visual direction: **light theme is the default** (changed Dec 2026; dark via the toggle). Add a light/dark toggle; light mode matches the LinkedIn banner — off-white background (#F1F1EE), near-black text, one blue accent (#285AA0). Both themes use a serif display font (Latin Modern Roman / a similar serif such as "Newsreader" or "Source Serif") + clean sans for body, minimal, lots of whitespace. The quantum circuit motif can appear once, subtly (e.g. hero background or quantum section header) — not everywhere.
 
-Theme mechanics (implemented): colors are CSS custom properties on `:root`, overridden under `:root[data-theme="light"]`. `ThemeToggle` writes the attribute and persists to localStorage; an inline script in `layout.tsx` sets it before paint to avoid a flash. Dark is the default and an explicit stored choice is the only thing that overrides it — OS `prefers-color-scheme` is deliberately ignored.
+Theme mechanics (implemented): colors are CSS custom properties on `:root`, overridden under `:root[data-theme="light"]`. `ThemeToggle` writes the attribute and persists to localStorage; an inline script in `layout.tsx` sets it before paint to avoid a flash. Light is the default and an explicit stored choice is the only thing that overrides it — OS `prefers-color-scheme` is deliberately ignored.
 
 The toggle is stateless: both icons render and CSS picks one off `[data-theme]`, so the correct icon shows before hydration and before JS runs.
 
