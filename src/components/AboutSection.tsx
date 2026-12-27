@@ -2,7 +2,7 @@ import SectionHeading from "./SectionHeading";
 import PhotoCarousel from "./PhotoCarousel";
 import { about } from "@/data/about";
 
-const hobbies = ["Basketball", "Tennis", "Soccer", "Gym", "Reading", "Cooking", "Camping", "Travel", "Family & friends"];
+const hobbies = ["Basketball", "Tennis", "Soccer", "Reading", "Cooking", "Camping", "Travel", "Family & friends"];
 
 export default function AboutSection() {
   return (
